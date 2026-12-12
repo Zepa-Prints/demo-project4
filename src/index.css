@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  html, body { overflow-x: clip; }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  body { font-family: Manrope, system-ui, sans-serif; font-size: 16px; line-height: 1.6; color: #0B1530; -webkit-font-smoothing: antialiased; }
+  :focus-visible { outline: 2px solid #4D7EFF; outline-offset: 3px; border-radius: 6px; }
+  ::selection { background: #F2B01E; color: #0B1530; }
+  em.s, .s { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-site px-5 sm:px-8 lg:px-12; }
+  .h-xl { font-weight: 600; letter-spacing: -0.045em; line-height: 0.98; font-size: clamp(2.8rem, 7.2vw, 7rem); }
+  .h-lg { font-weight: 600; letter-spacing: -0.04em; line-height: 1.02; font-size: clamp(2.3rem, 5vw, 4.6rem); }
+  .h-md { font-weight: 600; letter-spacing: -0.03em; line-height: 1.08; font-size: clamp(1.6rem, 2.6vw, 2.4rem); }
+  .lede { @apply text-[17px] leading-relaxed sm:text-lg; color: rgba(11, 21, 48, 0.62); max-width: 56ch; }
+  .pill { @apply inline-flex items-center gap-2 rounded-full px-6 py-3 text-[15px] font-semibold transition-all duration-300 ease-out; }
+  .pill-ink { @apply pill bg-ink text-white hover:bg-sky; }
+  .pill-gold { @apply pill bg-gold text-ink hover:bg-white; }
+  .pill-glass { @apply pill border border-white/30 bg-white/10 text-white backdrop-blur-md hover:bg-white hover:text-ink; }
+  .pill-line { @apply pill border border-ink/15 text-ink hover:border-ink hover:bg-ink hover:text-white; }
+  .glass { background: linear-gradient(160deg, rgba(255,255,255,0.18), rgba(255,255,255,0.06)); border: 1px solid rgba(255,255,255,0.22); backdrop-filter: blur(22px) saturate(1.4); -webkit-backdrop-filter: blur(22px) saturate(1.4); }
+  .tag { @apply inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white px-3.5 py-1.5 text-[13px] font-semibold text-ink/70; }
+}
+
+@keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+.marquee { animation: marquee 38s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
